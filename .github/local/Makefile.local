@@ -1,1 +1,2 @@
-KERNEL_DEFCONFIG := rockchip_linux_defconfig rk3588_linux.config radxa.config radxa_custom.config
+KERNEL_FORK := rock5t-rt
+KERNEL_DEFCONFIG := defconfig radxa.config rock5t-rt.config

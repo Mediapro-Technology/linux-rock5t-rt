@@ -1,3 +1,13 @@
+linux-rock5t-rt (6.18.67-1) unstable; urgency=medium
+
+  * Switch to mainline longterm 6.18.67 from kernel.org (ROCK 5T DT is
+    upstream since 6.17).
+  * Enable PREEMPT_RT, 1000 Hz tick and the performance cpufreq governor.
+  * Use Radxa's generic radxa.config from linux-rk2606.
+  * Ship only ROCK 5T meta-packages; drop radxa-overlays-dkms dependency.
+
+ -- gasil47 <gasil47@users.noreply.github.com>  Sat, 12 Dec 2026 17:00:00 +0400
+
 linux-rk2410 (6.1.84-10) unstable; urgency=medium
 
   [ github-actions[bot] ]
