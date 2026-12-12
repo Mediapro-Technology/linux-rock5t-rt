@@ -1,2 +1,12 @@
 KERNEL_FORK := rock5t-rt
 KERNEL_DEFCONFIG := defconfig radxa.config rock5t-rt.config
+# Build host tools with the native compiler instead of running arm64 ones
+# under qemu-user (the devcontainer's binfmt). Linux >= 6.3 rebuilds the
+# headers package's scripts for the target arch itself.
+KMAKE = $(CUSTOM_ENV_DEFINITIONS) $(MAKE) -C "$(SRC-KERNEL)" -j$(shell nproc) \
+			$(CUSTOM_MAKE_DEFINITIONS) \
+			ARCH=$(ARCH) CROSS_COMPILE=$(CROSS_COMPILE) HOSTCC=gcc \
+			KDEB_COMPRESS="xz" KDEB_CHANGELOG_DIST="unstable" DPKG_FLAGS=$(DPKG_FLAGS) \
+			LOCALVERSION=-$(shell dpkg-parsechangelog -S Version | cut -d "-" -f 2)-$(KERNEL_FORK) \
+			KERNELRELEASE=$(shell dpkg-parsechangelog -S Version)-$(KERNEL_FORK) \
+			KDEB_PKGVERSION=$(shell dpkg-parsechangelog -S Version)
