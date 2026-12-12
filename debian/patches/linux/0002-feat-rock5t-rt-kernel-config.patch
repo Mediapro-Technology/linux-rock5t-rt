@@ -2,15 +2,15 @@ From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 Subject: [PATCH] feat: ROCK 5T PREEMPT_RT kernel config
 
 ---
- src/arch/arm64/configs/rock5t-rt.config | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ src/arch/arm64/configs/rock5t-rt.config | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
  create mode 100644 src/arch/arm64/configs/rock5t-rt.config
 
 diff --git a/src/arch/arm64/configs/rock5t-rt.config b/src/arch/arm64/configs/rock5t-rt.config
 new file mode 100644
 --- /dev/null
 +++ b/src/arch/arm64/configs/rock5t-rt.config
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,16 @@
 +# Fully preemptible (real-time) kernel for ROCK 5T, for EtherCAT masters
 +CONFIG_EXPERT=y
 +CONFIG_PREEMPT_RT=y
@@ -24,3 +24,6 @@ new file mode 100644
 +CONFIG_LOCALVERSION_AUTO=n
 +CONFIG_DEBUG_INFO_NONE=y
 +CONFIG_DEBUG_INFO_BTF=n
++# zram: Radxa OS zramswap uses zstd (6.12+ split zram backends)
++CONFIG_ZRAM_BACKEND_ZSTD=y
++CONFIG_ZRAM_BACKEND_LZ4=y
