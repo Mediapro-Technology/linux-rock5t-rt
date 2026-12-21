@@ -11,7 +11,7 @@ The target workload is an EtherCAT master on the board's second 2.5 GbE port.
 
 | | |
 |---|---|
-| Kernel | kernel.org stable `linux-6.18.y`, pinned at `v6.18.67` (submodule `src`) |
+| Kernel | kernel.org stable `linux-6.18.y`, pinned at `v6.18.70` (submodule `src`) |
 | Config | `defconfig` + Radxa `radxa.config` (from `radxa-pkg/linux-rk2606`) + `rock5t-rt.config` |
 | Real-time | `CONFIG_PREEMPT_RT=y`, `HZ=1000`, performance cpufreq governor |
 | Packages | `linux-image-<ver>-rock5t-rt`, `linux-headers-<ver>-rock5t-rt`, meta `linux-image-rock-5t-rt` / `linux-headers-rock-5t-rt` |
@@ -38,9 +38,9 @@ Tested on one ROCK 5T, booting from eMMC with Radxa OS r7 and vendor U-Boot 2017
 ## Install on the board
 
 ```sh
-sudo dpkg -i linux-image-6.18.67-2-rock5t-rt_6.18.67-2_arm64.deb linux-image-rock-5t-rt_6.18.67-2_all.deb
+sudo dpkg -i linux-image-6.18.70-1-rock5t-rt_6.18.70-1_arm64.deb linux-image-rock-5t-rt_6.18.70-1_all.deb
 # optional, for building out-of-tree modules on the board:
-sudo dpkg -i linux-headers-6.18.67-2-rock5t-rt_6.18.67-2_arm64.deb linux-headers-rock-5t-rt_6.18.67-2_all.deb
+sudo dpkg -i linux-headers-6.18.70-1-rock5t-rt_6.18.70-1_arm64.deb linux-headers-rock-5t-rt_6.18.70-1_all.deb
 ```
 
 `u-boot-menu` regenerates `/boot/extlinux/extlinux.conf`. The newest kernel becomes entry `l0` and the default. Older kernels stay in the menu.

@@ -1,3 +1,9 @@
+linux-rock5t-rt (6.18.70-1) unstable; urgency=medium
+
+  * Update to Linux 6.18.70 (stable).
+
+ -- gasil47 <gasil47@users.noreply.github.com>  Mon, 21 Dec 2026 12:00:00 +0400
+
 linux-rock5t-rt (6.18.67-2) unstable; urgency=medium
 
   * Enable zstd and lz4 zram backends so Radxa OS zramswap works.
